@@ -49,5 +49,5 @@
 <br clear="both">
 
 <img alt="bomberman contribution graph" src="https://raw.githubusercontent.com/httpad4/httpad4/pacman-output/bomberman-contribution-graph-dark.svg">
-
+<p align="center"><sub><i>Demo animation using randomly generated sample data, not my actual contributions.</i></sub></p>
 ###
