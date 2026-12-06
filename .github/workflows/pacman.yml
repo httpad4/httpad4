@@ -1,4 +1,5 @@
-name: Generate bomberman contribution graph
+
+name: Generate bomberman demo graph
 
 on:
   schedule:
@@ -11,13 +12,16 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
-      - name: Generate contribution graph
-        uses: abozanona/pacman-contribution-graph@main
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          games: "bomberman"
+      - name: Install generator
+        run: npm install -g pacman-contribution-graph
+
+      - name: Generate demo graphs (fake data)
+        run: |
+          mkdir -p dist
+          pacman-contribution-graph --game bomberman --username demo --platform scenario --scenario random --gameTheme github --output dist/bomberman-contribution-graph.svg
+          pacman-contribution-graph --game bomberman --username demo --platform scenario --scenario random --gameTheme github-dark --output dist/bomberman-contribution-graph-dark.svg
 
       - name: Push SVGs to the pacman-output branch
         uses: crazy-max/ghaction-github-pages@v3.1.0
