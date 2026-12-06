@@ -1,31 +1,28 @@
 name: Generate arcade animation
 
 on:
-  schedule: # execute every 12 hours
-    - cron: "* */12 * * *"
-
+  schedule:
+    - cron: "0 */12 * * *"
   workflow_dispatch:
 
-  push:
-    branches:
-    - main
+permissions:
+  contents: write
 
 jobs:
   generate:
-    permissions:
-      contents: write
     runs-on: ubuntu-latest
-    timeout-minutes: 20
-
+    timeout-minutes: 10
     steps:
-      - name: generate pacman-contribution-graph.svg
-        uses: abozanona/pacman-contribution-graph@main
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          games: 'bomberman'
+      - name: Install generator
+        run: npm install -g pacman-contribution-graph
 
+      - name: Generate demo graphs (fake data)
+        run: |
+          mkdir -p dist
+          pacman-contribution-graph --game bomberman --username demo --platform scenario --scenario random --gameTheme github --output dist/bomberman-contribution-graph.svg
+          pacman-contribution-graph --game bomberman --username demo --platform scenario --scenario random --gameTheme github-dark --output dist/bomberman-contribution-graph-dark.svg
 
-      - name: push bomberman-contribution-graph.svg to the output branch
+      - name: Push SVGs to the pacman-output branch
         uses: crazy-max/ghaction-github-pages@v3.1.0
         with:
           target_branch: pacman-output
